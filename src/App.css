@@ -1603,3 +1603,158 @@
 @media (max-width: 720px) {
   .site-header { min-height: 4.35rem; padding: .55rem 1rem; }.brand-mark { width: 8.7rem; height: 4.85rem; }.brand-mark__logo { width: 9.7rem; transform: translateY(-1.5rem); }.hero-section { height: auto; min-height: 43rem; padding-top: 3rem; }
 }
+
+/* Hero-only WhatsApp landing: mobile refinements */
+@media (max-width: 720px) {
+  /* Keep the WhatsApp CTA visible in the header (it was hidden before) */
+  .header-cta {
+    display: inline-flex;
+    min-height: 2.55rem;
+    padding-inline: 0.85rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    gap: 0.45rem;
+  }
+
+  /* Hero fills the viewport below the header */
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4.35rem);
+    padding-top: 0;
+  }
+
+  .hero-inner--centred {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hero-copy--centred {
+    flex: 1;
+    align-content: center;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .hero-copy--centred .eyebrow-pill {
+    margin-bottom: 1.4rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 13vw, 4rem);
+    line-height: 0.9;
+  }
+
+  .hero-title .headline-media {
+    width: 0.7em;
+    height: 0.72em;
+  }
+
+  .hero-description {
+    margin-top: 1.15rem;
+    padding-inline: 0.25rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Single, prominent WhatsApp CTA */
+  .hero-actions {
+    width: 100%;
+    margin-top: 1.6rem;
+    justify-content: center;
+  }
+
+  .hero-actions .magnetic-button {
+    width: min(100%, 19rem);
+    min-height: 3.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    gap: 0.6rem;
+  }
+
+  /* Gallery becomes an in-flow strip pinned to the bottom of the hero */
+  .hero-gallery {
+    position: relative;
+    inset: auto;
+    height: auto;
+    margin: 0 -1rem;
+    padding-inline: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .hero-gallery__tile {
+    height: clamp(6.5rem, 22vw, 9rem);
+    border-radius: 0.9rem 0.9rem 0 0;
+  }
+
+  .hero-gallery__tile--two {
+    transform: translateY(0.55rem);
+  }
+}
+
+/* WhatsApp brand buttons */
+.magnetic-button--whatsapp {
+  color: #fff;
+  background: linear-gradient(135deg, #2be06e 0%, #25d366 45%, #1eb85c 100%);
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.3), 0 2px 8px rgba(20, 130, 70, 0.18);
+}
+.magnetic-button--whatsapp::before {
+  background: linear-gradient(135deg, #1eb85c, #128c4b);
+}
+.magnetic-button--whatsapp span,
+.magnetic-button--whatsapp .icon-arrow {
+  color: #fff;
+}
+
+/* Mobile-only bottom CTA bar (hidden on desktop) */
+.hero-bottom-cta {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* Content composition: copy top-centred, imagery middle, CTA in thumb zone */
+  .hero-copy--centred {
+    align-content: start;
+    padding-top: clamp(1.75rem, 5vh, 3rem);
+  }
+
+  .hero-copy--centred .eyebrow-pill {
+    margin-bottom: 1.6rem;
+  }
+
+  /* Hide the in-copy button on mobile; the bottom bar replaces it */
+  .hero-actions {
+    display: none;
+  }
+
+  /* Gallery: slightly taller, sits above the CTA bar as the visual anchor */
+  .hero-gallery {
+    margin: auto -1rem 0;
+    padding-inline: 0.75rem;
+  }
+
+  .hero-gallery__tile {
+    height: clamp(7.5rem, 27vw, 10.5rem);
+  }
+
+  /* Bottom CTA pinned in the thumb zone */
+  .hero-bottom-cta {
+    display: block;
+    padding-top: 0.85rem;
+    padding-bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-bottom-cta .magnetic-button {
+    width: 100%;
+    min-height: 3.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    gap: 0.6rem;
+  }
+}
+

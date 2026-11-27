@@ -23,6 +23,11 @@ export default {
           light: '#9AAE82',
           dark: '#6B7D55',
         },
+        accent: {
+          DEFAULT: '#25D366',
+          dark: '#1EB85C',
+          deep: '#128C4B',
+        },
         // Premium dark theme
         pitch: '#050505',
         charcoal: '#0A0A0C',
@@ -32,7 +37,8 @@ export default {
       fontFamily: {
         serif: ['Bodoni Moda', 'Instrument Serif', 'Georgia', 'serif'],
         sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        mono: ['Space Grotesk', 'monospace'],
+        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {
         'gradient-gold': 'linear-gradient(135deg, #D99E39 0%, #D26A40 50%, #82956B 100%)',
